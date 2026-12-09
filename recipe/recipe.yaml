@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: drf-standardized-errors
+  version: "0.16.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/d/drf-standardized-errors/drf_standardized_errors-${{ version }}.tar.gz
+  sha256: 77b367955af7ed246db12d299a5a75a71eccef54dae4ef69ead29f5fb01be192
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - flit-core >=3.2,<4
+    - pip
+  run:
+    - drf-spectacular
+    - inflection
+    - python >=${{ python_min }}
+    - django >=3.2
+    - djangorestframework >=3.12
+
+tests:
+  - python:
+      imports:
+        - drf_standardized_errors
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+about:
+  summary: Standardize your API error responses.
+  license: MIT
+  license_file: LICENSE
+  homepage: https://github.com/ghazi-git/drf-standardized-errors
+
+extra:
+  recipe-maintainers:
+    - rxm7706
